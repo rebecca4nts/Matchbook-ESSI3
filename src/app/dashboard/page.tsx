@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ArrowLeftRight,
   BookOpen,
   Clock3,
   Heart,
@@ -183,13 +184,20 @@ export default function DashboardPage() {
           <Link href="/dashboard" className="text-2xl font-bold tracking-tight text-[#EDE6D6]">
             Matchbook
           </Link>
-          <nav aria-label="Navegação da conta" className="flex items-center gap-2">
+          <nav aria-label="Navegação da conta" className="flex flex-wrap items-center gap-2">
             <Link
               href="/discover"
               className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#EDE6D6]/20 px-4 py-2.5 text-sm font-medium text-[#EDE6D6] transition-colors hover:bg-[#EDE6D6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDE6D6]"
             >
               <Heart size={16} aria-hidden="true" />
               Descobrir
+            </Link>
+            <Link
+              href="/trades"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#EDE6D6]/20 px-4 py-2.5 text-sm font-medium text-[#EDE6D6] transition-colors hover:bg-[#EDE6D6]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EDE6D6]"
+            >
+              <ArrowLeftRight size={16} aria-hidden="true" />
+              Trocas
             </Link>
             <button
               type="button"

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, Heart, MapPin, X } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight, BookOpen, Heart, MapPin, X } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { getDiscoverableBooks, getPublicProfiles } from "@/lib/book-service";
 import { findUserMatches, formatDistance, UserMatch } from "@/lib/matching";
@@ -63,9 +63,12 @@ export default function DiscoverPage() {
   return (
     <main className="min-h-screen px-4 py-5 sm:px-6 lg:px-8" style={{ background: "radial-gradient(120% 90% at 50% 0%, #24303F 0%, #1B2530 55%, #161E27 100%)" }}>
       <div className="mx-auto max-w-2xl">
-        <header className="mb-6 flex items-center justify-between border-b border-[#EDE6D6]/10 pb-4">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#EDE6D6]/10 pb-4">
           <Link href="/dashboard" className="text-2xl font-bold tracking-tight text-[#EDE6D6]">Matchbook</Link>
-          <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#EDE6D6]/20 px-4 py-2 text-sm text-[#EDE6D6] hover:bg-[#EDE6D6]/10"><ArrowLeft size={16} aria-hidden="true" /> Meu mural</Link>
+          <div className="flex items-center gap-2">
+            <Link href="/trades" className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#EDE6D6]/20 px-4 py-2 text-sm text-[#EDE6D6] hover:bg-[#EDE6D6]/10"><ArrowLeftRight size={16} aria-hidden="true" /> Trocas</Link>
+            <Link href="/dashboard" className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-[#EDE6D6]/20 px-4 py-2 text-sm text-[#EDE6D6] hover:bg-[#EDE6D6]/10"><ArrowLeft size={16} aria-hidden="true" /> Meu mural</Link>
+          </div>
         </header>
 
         <div className="mb-5 text-center">
